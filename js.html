@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucre Tours | Aventura y Naturaleza en Costa Rica</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232dd4a4' d='M10 16.5c-2.3 0-4.5 1.7-4.5 4s2.2 4 4.5 4 4.5-1.7 4.5-4-2.2-4-4.5-4zm5-4.5c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3-3-1.3-3-3zm-5-4c0-2.2 1.7-4 4-4s4 1.8 4 4-1.8 4-4 4-4-1.8-4-4zM12 0c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables y Reset Básico */
+        :root {
+            --primary-color: #2dd4a4; /* Verde Aguamarina */
+            --secondary-color: #1a1a1a; /* Negro más suave */
+            --accent-color: #ff9900; /* Naranja para énfasis */
+            --text-light: #f9f9f9;
+            --text-dark: #333;
+            --bg-light: #f4f4f4;
+            --font-main: 'Poppins', sans-serif;
+            --font-heading: 'Playfair Display', serif; 
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.7; 
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Styles --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading); 
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem; 
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px; 
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        /* Línea divisoria moderna */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.35rem; 
+            margin-bottom: 4rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1280px; 
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        
+        /* Botón de WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            background-color: #25D366; 
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* --- Header y Navegación (Sticky) --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95); 
+            padding: 1rem 5%; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all var(--transition-speed) ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem; 
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -1.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+            margin-left: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Underline effect (más sutil) */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px; 
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed) ease, left var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .book-btn {
+            background-color: var(--accent-color); 
+            color: var(--secondary-color) !important;
+            padding: 0.7rem 1.5rem; 
+            border-radius: 30px; 
+            font-weight: 700;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+            margin-left: 1.5rem;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 153, 0, 0.6);
+            background-color: #e68a00; 
+        }
+        
+        .book-btn::after { 
+            display: none;
+        }
+
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10rem 5%; 
+            min-height: 75vh; 
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                url('https://wpapi.larepublica.net/wp-content/uploads/2020/11/20201110091316.pozo-verde.jpg') center center/cover no-repeat;
+            text-align: center;
+        }
+
+        .hero-text {
+            padding: 2rem;
+            max-width: 900px;
+            animation: fadeIn 1.5s ease-out; 
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text h1 {
+            color: var(--text-light); 
+            font-size: 5rem; 
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            text-shadow: 0 6px 10px rgba(0, 0, 0, 0.7); 
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary-color);
+        }
+        
+        .hero-subtitle {
+            color: var(--text-light);
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 1.2rem 3.5rem; 
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 700;
+            display: inline-block;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+        }
+        
+        .cta-btn:hover {
+             transform: scale(1.08);
+             box-shadow: 0 12px 25px rgba(45, 212, 164, 0.7);
+             background-color: #22a87c; 
+        }
+        
+        /* --- ANIMACIONES GLOBALES (NUEVO) --- */
+        .animated {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* --- About Us Section --- */
+        .about-section {
+            padding: 8rem 0; 
+            background-color: #fff; 
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 6rem; 
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1.5; 
+            min-width: 350px;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #555; 
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .about-highlights {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .highlight-card {
+            flex: 1;
+            min-width: 220px;
+            background: var(--bg-light); 
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+            transition: all var(--transition-speed);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .highlight-card:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(45, 212, 164, 0.4);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .highlight-card:hover h3, .highlight-card:hover p {
+            color: var(--secondary-color);
+        }
+        
+        .highlight-card h3 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            transition: color var(--transition-speed);
+        }
+
+        .highlight-card p {
+            color: var(--secondary-color);
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .about-image {
+            flex: 1; 
+            display: flex;
+            justify-content: center;
+            min-width: 350px;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+            border: 5px solid var(--text-light); 
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+        
+        .about-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* --- Categories Section --- */
+        .categories-section {
+            padding: 8rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 3rem;
+        }
+
+        .category-card {
+            background-color: var(--secondary-color);
+            border-radius: 20px; 
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 420px; 
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .category-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%; 
+            overflow: hidden;
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8); 
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+        
+        .category-card:hover .category-image {
+            transform: scale(1.15) rotate(1deg);
+            filter: brightness(0.9);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%); 
+            transition: background 0.4s ease;
+        }
+        
+        .category-card:hover .image-overlay {
+            background: linear-gradient(to top, var(--primary-color) 0%, rgba(0, 0, 0, 0.1) 80%);
+        }
+
+
+        .category-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .category-card h3 {
+            color: var(--text-light); 
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+            transition: color var(--transition-speed);
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .category-card:hover h3 {
+            color: var(--secondary-color); 
+        }
+        
+        .category-card:hover p {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* --- Tours Section --- */
+        .tours-section {
+            padding: 6rem 5%;
+            background-color: #fff;
+            display: none;
+            min-height: 80vh;
+        }
+
+        .tours-section.active {
+            display: block;
+        }
+
+        .back-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.9rem 1.8rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 3rem;
+            transition: all var(--transition-speed);
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 2.5rem;
+        }
+
+        .tour-card {
+            background-color: var(--bg-light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .tour-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1aa378 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem; 
+            color: #fff;
+            border-bottom: 5px solid var(--accent-color); 
+        }
+
+        .tour-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tour-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .tour-content p {
+            color: #555;
+            margin-bottom: 2rem;
+            font-size: 1rem; 
+            flex-grow: 1;
+        }
+
+        .tour-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px dashed #ccc;
+        }
+
+        .tour-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-color); 
+        }
+
+        .tour-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .tour-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        /* --- Testimonios (SECCIÓN ELIMINADA) --- */
+
+
+        /* --- Reserva Section Styles --- */
+        #book-form {
+            padding: 8rem 0;
+            background-color: var(--bg-light);
+        }
+        
+        /* Centrar el iframe */
+        #book-form .container iframe {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%; 
+            min-height: 1000px; 
+            border: 3px solid var(--primary-color);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Footer Mejorado --- */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 3rem 5% 1rem; 
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem; 
+            flex-wrap: wrap;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            min-width: 250px; 
+            flex-grow: 1; 
+        }
+
+        .footer-column h3,
+        .footer-column h4 {
+            color: var(--primary-color);
+            font-size: 1.5rem; 
+            margin-bottom: 1rem; 
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            font-size: 1rem; 
+            margin-bottom: 0.7rem; 
+            font-weight: 300;
+            line-height: 1.6; 
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        /* Icono de lista para profesionalismo */
+        .footer-column ul li {
+            margin-bottom: 0.5rem; 
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .footer-column ul li::before {
+            content: '\f0da'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            transition: transform 0.3s;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 1rem; 
+            transition: color var(--transition-speed);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            margin-top: 1.5rem; 
+            display: flex;
+            gap: 1rem; 
+        }
+
+        .social-icons a {
+            background-color: var(--primary-color);
+            width: 40px; 
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-color);
+            font-size: 1.2rem; 
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px) scale(1.1);
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem; 
+            padding-top: 1rem; 
+            border-top: 1px solid #333;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 0.9rem; 
+            margin-bottom: 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            .about-container {
+                gap: 3rem;
+            }
+            .about-image img {
+                max-width: 100%;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .tours-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 0.5rem 5%; 
+            }
+            .hero {
+                min-height: 60vh;
+                padding: 5rem 5%;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+                margin-bottom: 1.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            .cta-btn {
+                padding: 1rem 2.5rem;
+                font-size: 1.1rem;
+            }
+            .nav-links {
+                display: none; 
+            }
+            .logo {
+                font-size: 1.8rem;
+            }
+            .book-btn {
+                padding: 0.5rem 1rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+            .section-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 2.5rem;
+            }
+            .about-container, .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .highlight-card {
+                min-width: 100%;
+            }
+            .about-image {
+                 margin-top: 2rem;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <a href="https://wa.me/50600000000" class="whatsapp-float" target="_blank" aria-label="Chatea con nosotros en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <header>
+        <nav class="container">
+            <div class="logo">🏞️<span>Sucre Tours</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#categories">Tours</a></li>
+                <li><a href="#about">Experiencia</a></li>
+                <li><a href="#book-form" class="book-btn">Reservar Ahora</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Explora Lo Desconocido en <span>Sucre</span></h1>
+            <p class="hero-subtitle">Tu aventura guiada por ríos cristalinos, volcanes inactivos y la biodiversidad de Costa Rica.</p>
+            <a href="#categories" class="cta-btn">¡Comienza la Aventura!</a>
+        </div>
+    </section>
+    
+    <section class="categories-section animated" id="categories">
+        <h2 class="section-title">Nuestras Aventuras</h2>
+        <p class="section-subtitle">Descubre la categoría de tour que te hace vibrar el alma.</p>
+        <div class="container categories-grid">
+            <div class="category-card" onclick="showTours('rios')">
+                <div class="category-image-wrapper">
+                    <img src="https://sancarlosdigital.com/wp-content/uploads/2024/03/canon-lavieja2.jpg" alt="Ríos" class="category-image">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="category-info">
+                    <h3>Ríos y Cañones</h3>
+                    <p>Cascadas, canyones y exploración de pozas .</p>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="showTours('cerros')">
+                <div class="category-image-wrapper">
+                    <img src="https://sancarlosdigital.com/wp-content/uploads/2019/01/volcan-platanar.jpg" alt="Cerros" class="category-image">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="category-info">
+                    <h3>Volcanes y Trekking</h3>
+                    <p>Caminatas a cimas imponentes con vistas 360°.</p>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="showTours('pajareadas')">
+                <div class="category-image-wrapper">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCxJZbDx04ex60N_vax4Y9x_QDsZ2NsR7XLp&s" alt="Pajareadas" class="category-image">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="category-info">
+                    <h3>Vida Silvestre y Aves</h3>
+                    <p>Observación guiada de especies exóticas y endémicas.</p>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="showTours('nocturnas')">
+                <div class="category-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&h=400&fit=crop" alt="Nocturnas" class="category-image">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="category-info">
+                    <h3>Experiencias Nocturnas</h3>
+                    <p>Astronomía, avistamiento de fauna y fogatas mágicas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tours-section" id="tours-rios">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a Categorías</button>
+            <h2 class="section-title">Tours de Ríos y Cañones</h2>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-water"></i></div>
+                    <div class="tour-content">
+                        <h3>Cañones del Rio La Vieja</h3>
+                        <p>Descubre las impresionantes paredes naturales de los cañones del Rio La Vieja, en la Ciudad Esmeralda.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$35 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-swimmer"></i></div>
+                    <div class="tour-content">
+                        <h3>Pozas  Sucre</h3>
+                        <p>Aventura de senderismo que te lleva a múltiples pozas. Un oasis perfecto para nadar, bucear y relajarse en la naturaleza.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$45 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-mountain"></i></div>
+                    <div class="tour-content">
+                        <h3>Ruta Cascada Las Gemelas</h3>
+                        <p>Trekking intenso a través de la densa montaña. Descubre la majestuosidad de la Cascada Las Gemelas, con sus dos impresionantes caídas de agua.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$40 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tours-section" id="tours-cerros">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a Categorías</button>
+            <h2 class="section-title">Tours de Volcanes y Cerros</h2>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-hiking"></i></div>
+                    <div class="tour-content">
+                        <h3>Amanecer en Volcán Platanar</h3>
+                        <p>Trekking al mirador más alto de Sucre. Disfruta de una vista panorámica de la ciudad  y un impresionante amanecer.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$30 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-cloud-sun"></i></div>
+                    <div class="tour-content">
+                        <h3>Volcán Porvenir Experience</h3>
+                        <p>Caminata de dificultad moderada con vistas espectaculares. Incluye un delicioso desayuno en la cima.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$35 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-shoe-prints"></i></div>
+                    <div class="tour-content">
+                        <h3>Desafío Cerro Viejo</h3>
+                        <p>Trekking de día completo y alta exigencia por múltiples cerros. Para aventureros experimentados y amantes de los desafíos de resistencia.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$50 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tours-section" id="tours-pajareadas">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a Categorías</button>
+            <h2 class="section-title">Tours de Observación de Aves</h2>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-feather-alt"></i></div>
+                    <div class="tour-content">
+                        <h3>La Vieja Adventures</h3>
+                        <p>Observación matutina de más de 50 especies de aves endémicas. Incluye binoculares de alta calidad y guía experimentado.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$40 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-binoculars"></i></div>
+                    <div class="tour-content">
+                        <h3>Sucre </h3>
+                        <p> Salida al amanecer para mejores avistamientos, con mas de 40 aves que se pueden observar </p>
+                        <div class="tour-details">
+                            <div class="tour-price">$45 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-camera"></i></div>
+                    <div class="tour-content">
+                        <h3>Congo </h3>
+                        <p>Ven y observa diferentes tipo de aves, aqui podras observar con mucha suerte el quetzal</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$38 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tours-section" id="tours-nocturnas">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a Categorías</button>
+            <h2 class="section-title">Tours bajo las Estrellas</h2>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-star-and-crescent"></i></div>
+                    <div class="tour-content">
+                        <h3>Nocturna La Vieja Adventures</h3>
+                        <p>Ven y observa diferentes animales nocturnos tanto como insectos y reptiles, aqui podras observas muchas ranas y con suerte podras ver alguna serpiente.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$42 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-campground"></i></div>
+                    <div class="tour-content">
+                        <h3> Nocturna Sucre</h3>
+                        <p>Una experiencia única de trekking guiado con linternas. Avistamiento de fauna nocturna, sonidos de la selva y una fogata final.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$35 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-paw"></i></div>
+                    <div class="tour-content">
+                        <h3>Nocturna Congo</h3>
+                        <p>Tour donde puedes  descubrir murciélagos, búhos, ranas y otros animales de hábitos nocturnos.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$40 USD</div>
+                            <a href="#book-form" class="tour-btn">Reservar <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section animated" id="about">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://r2.starticket.cr/cdn-cgi/image/width=1080,quality=60/user_content/event_images/event_page-900-63ec580d2b7c36e1027b23b80da26d9e.jpg" alt="Guías de Sucre Tours en el Río">
+            </div>
+            
+            <div class="about-text">
+                <h2 class="section-title">Nuestra Promesa</h2>
+                <p>
+                    En Sucre Tours, no solo ofrecemos tours; creamos conexiones profundas con la majestuosa naturaleza de Sucre. Nuestro equipo está compuesto por guías bilingües, certificados y apasionados por la aventura sostenible y la conservación ambiental.
+                </p>
+                <p>
+                    Desde la seguridad en el equipo hasta el respeto por cada sendero, nos comprometemos a brindarte una experiencia profesional, segura y auténticamente memorable. Somos tu socio local para descubrir los secretos mejor guardados de Costa Rica.
+                </p>
+
+                <div class="about-highlights">
+                    <div class="highlight-card animated">
+                        <i class="fas fa-shield-alt" style="color:var(--accent-color); font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        <h3>Seguridad Certificada</h3>
+                        <p>Guías entrenados en primeros auxilios y con experiencia.</p>
+                    </div>
+                 
+                    <div class="highlight-card animated">
+                        <i class="fas fa-seedling" style="color:var(--accent-color); font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        <h3>Turismo Ecológico</h3>
+                        <p>Compromiso con la huella de carbono neutral.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="book-form" class="animated">
+        <div class="container">
+            <h2 class="section-title">¡Reserva Tu Aventura Hoy!</h2>
+            <p class="section-subtitle">
+                Asegura tu cupo en el tour de tu vida. Contáctanos llenando este formulario o a través de WhatsApp.
+            </p>
+            
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScTnYfqDFcVnfgHk_xsC7wiuDbaozd4qwnEEnZzI39OXDkKdQ/viewform?embedded=true" width="640" height="1000" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+            </div>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Sucre Tours</h3>
+                <p>
+                    Tu guía experto en aventura sostenible por los paisajes vírgenes de Sucre, Costa Rica.
+                    ¡Pura Vida en cada sendero!
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#categories">Ver Tours</a></li>
+                    <li><a href="#about">Nuestra Experiencia</a></li>
+                    <li><a href="#book-form">Reservar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contáctanos</h4>
+                <p><i class="fas fa-envelope fa-fw"></i> contacto@g.com</p>
+                <p><i class="fas fa-phone-alt fa-fw"></i> +506 0000-0000</p>
+                <p><i class="fas fa-map-marker-alt fa-fw"></i> San Carlos, Costa Rica</p>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Síguenos en nuestra Web"><i class="fas fa-globe"></i></a>
+                    <a href="#" aria-label="Síguenos en Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Síguenos en Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Síguenos en Youtube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Sucre Tours. Todos los derechos reservados. Diseño por IA Mejorado.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Lógica para mostrar los tours y manejar la navegación dinámica.
+         */
+        function showTours(category) {
+            const categoriesSection = document.getElementById('categories');
+            const targetSectionId = 'tours-' + category;
+            const activeTourSection = document.getElementById(targetSectionId);
+            
+            // Ocultar la sección de categorías
+            categoriesSection.style.display = 'none';
+            
+            // Ocultar todas las secciones de tours
+            const allTourSections = document.querySelectorAll('.tours-section');
+            allTourSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección de tours correspondiente
+            if (activeTourSection) {
+                activeTourSection.classList.add('active');
+                
+                // Animación de entrada de las tarjetas del tour
+                setTimeout(() => {
+                    const tourCards = activeTourSection.querySelectorAll('.tour-card.animated');
+                    tourCards.forEach((card, index) => {
+                        // Aplica la animación con un pequeño retraso
+                        card.style.transitionDelay = `${index * 0.1}s`;
+                        card.classList.add('fade-in-up');
+                    });
+                }, 100); // Pequeño retraso para asegurar que la sección esté visible
+
+                // Hacemos scroll suavemente hacia el título de la sección de tours
+                activeTourSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function backToCategories() {
+            const categoriesSection = document.getElementById('categories');
+            
+            // Ocultar todas las secciones de tours y quitar animación
+            const allTourSections = document.querySelectorAll('.tours-section');
+            allTourSections.forEach(section => {
+                section.classList.remove('active');
+                const tourCards = section.querySelectorAll('.tour-card.animated');
+                tourCards.forEach(card => {
+                    card.classList.remove('fade-in-up');
+                });
+            });
+            
+            // Mostrar sección de categorías
+            categoriesSection.style.display = 'block';
+            
+            // Scroll hacia la sección de categorías
+            categoriesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        /**
+         * Lógica para animaciones de entrada (fade-in-up) al hacer scroll.
+         * Usa Intersection Observer para un alto rendimiento.
+         */
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const animatedElements = document.querySelectorAll('.animated:not(.hero-text)');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Aplicar la clase para la animación
+                        entry.target.classList.add('fade-in-up');
+                        
+                        // Si la sección tiene tarjetas internas, animarlas con retraso
+                        const cardElements = entry.target.querySelectorAll('.highlight-card.animated');
+                        cardElements.forEach((card, index) => {
+                             card.style.transitionDelay = `${index * 0.15}s`;
+                             card.classList.add('fade-in-up');
+                        });
+
+                        // Dejar de observar después de la primera aparición
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.2 // Se activa cuando el 20% del elemento es visible
+            });
+
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Forzar la animación de la primera sección animada si ya está visible
+            if (animatedElements.length > 0) {
+                 const firstElement = animatedElements[0];
+                 if (firstElement.getBoundingClientRect().top < window.innerHeight) {
+                    firstElement.classList.add('fade-in-up');
+                 }
+            }
+        });
+    </script>
+</body>
+</html>
